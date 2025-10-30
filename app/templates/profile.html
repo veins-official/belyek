@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+{{ super() }}
+<form method="POST">
+    <table>
+        <thead>
+            <tr><th colspan="2">Мои данные</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Почта</td><td>{{ user.email }}</td></tr>
+            <tr><td>Фамилия</td><td><input type="text" class="glass" name="surname" value="{{ user.surname }}"></td></tr>
+            <tr><td>Имя</td><td><input type="text" class="glass" name="name" value="{{ user.name }}"></td></tr>
+            <tr><td>Телефон</td><td><input type="text" class="glass" name="phone" value="{{ user.phone }}"></td></tr>
+            <tr><td>Роль</td><td>{{ "ветеринар" if user.role == "vet" else ("хост" if user.role == "host" else "хозяин") }}</td></tr>
+            <tr style="{{ 'display: none;' if not(current_user.role == 'host' and user != current_user) }}"><td>Установить роль</td><td><input type="text" class="glass" name="role" value="{{ user.role }}"></td></tr>
+            <tr><td>id</td><td>{{ user.id }}</td></tr>
+            <tr><td></td><td><input type="submit" class="glass" value="сохранить"></td></tr>
+        </tbody>
+    </table>
+</form>
+{% endblock %}

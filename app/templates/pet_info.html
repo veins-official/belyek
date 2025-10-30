@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+{{ super() }}
+<form method="POST">
+    <table>
+        <thead>
+            <tr><th colspan="2">Зверушка</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Имя</td><td><input type="text" class="glass" name="name" value="{{ pet.name }}"></td></tr>
+            <tr><td>Дата рождения</td><td><input type="date" class="glass" name="birth" value="{{ pet.birth }}"></td></tr>
+            <tr><td>id</td><td>{{ pet.id }}</td></tr>
+            <tr><td></td><td><input type="submit" class="glass" value="сохранить"></td></tr>
+            <tr><td colspan="2"><a href="owner">Данные хозяина</a></td></tr>
+            <tr><td colspan="2"><a href="opinion_list">Диагнозы</a></td></tr>
+        </tbody>
+    </table>
+</form>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+{{ super() }}
+{%for pet in pets%}
+    <div class="glass"><a href="/pet{{ pet.id }}" style="display: block; padding: 0.7rem;">{{ pet.name }}</a></div>
+{%endfor%}
+<br><div class="glass"><a href="add_pet?u={{ user_id }}" style="display: block; padding: 0.7rem;">Новая зверушка</a></div><br>
+{% endblock %}

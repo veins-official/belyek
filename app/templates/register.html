@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+{{ super() }}
+<form method="POST">
+    <table>
+        <thead>
+            <tr><th colspan="2">Создать аккаунт</th></tr>
+            <tr><th colspan="2">(восстановить пароль)</th></tr>
+        </thead>
+        <tbody>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                    <tr><td colspan="2" class="alert">{{ message }}</td></tr>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <tr><td>Почта</td><td><input type="email" class="glass" name="email"></td></tr>
+            <tr><td></td><td><input type="submit" class="glass" value="войти"></td></tr>
+            <tr><td colspan="2"><a href="/login">Уже есть аккаунт :D</a></td></tr>
+        </tbody>
+    </table>
+</form>
+{% endblock %}

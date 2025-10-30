@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+{{ super() }}
+<form method="POST">
+    <table>
+        <thead>
+            <tr><th colspan="2">Диагноз</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Название</td><td><input type="text" class="glass" name="name" value="{{ opinion.name }}"></td></tr>
+            <tr><td>Дата проведения</td><td><input type="date" class="glass" name="date" value="{{ opinion.date }}"></td></tr>
+            <tr><td colspan="2">Жалоба</td></tr><tr><td colspan="2"><textarea name="content" class="glass">{{ opinion.content }}</textarea></td></tr>
+            <tr><td colspan="2">Лечение</td></tr><tr><td colspan="2"><textarea name="healing" class="glass">{{ opinion.healing }}</textarea></td></tr>
+            <tr><td colspan="2">Комментарий</td></tr><tr><td colspan="2"><textarea name="comment" class="glass">{{ opinion.comment }}</textarea></td></tr>
+            <tr><td colspan="2"><input type="submit" class="glass" value="сохранить"></td></tr>
+            <tr><td colspan="2"><a href="/pet{{ opinion.pet.id }}/opinion_list">Назад</a></td></tr>
+        </tbody>
+    </table>
+</form>
+
+<script>
+    const textareas = document.querySelectorAll("textarea");
+
+    textareas.forEach((textarea) => {
+        textarea.style.height = 'auto';
+        textarea.style.height = `${textarea.scrollHeight}px`;
+
+        textarea.addEventListener('input', () => {
+            textarea.style.height = 'auto';
+            textarea.style.height = `${textarea.scrollHeight}px`;
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,146 @@
+@font-face {
+	font-family: "Tovari Sans"; 
+	src: url(../tovari.otf); 
+}
+
+* {
+    font-family: "Tovari Sans";
+    box-sizing: border-box;
+    text-decoration: none;
+    font-size: 1.3rem;
+    color: #edf5e1;
+    margin: 0;
+}
+
+.alert{ color: red; }
+
+html {
+    overflow-x: hidden;
+    min-height: 100vh;
+    width: 100%;
+}
+
+body {
+    background: linear-gradient(#379683, #5cdb95);
+    min-height: 100vh;
+}
+
+#wrapper {
+    padding-top: 0.3rem;
+    text-align: center;
+    max-width: 666px;
+    margin: 0 auto;
+}
+
+#particles {
+    position: absolute;
+    z-index: -1;
+}
+
+#header {
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    justify-content: space-between;
+    text-transform: uppercase;
+    padding: 1.3rem 10%;
+    align-items: center;
+    position: sticky;
+    display: flex;
+    width: 100%;
+    z-index: 2;
+    left: 0;
+    top: 0;
+}
+
+#header::before {
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    position: absolute;
+    content: '';
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+    left: 0;
+    top: 0;
+}
+
+#navbar {
+    position: absolute;
+    max-height: 0;
+    width: 100%;
+    top: 100%;
+    left: 0;
+
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s ease;
+    overflow: hidden;
+}
+
+#navbar a {
+    transform: translateY(-50px);
+    transition: 0.3s ease;
+    text-align: center;
+    margin: 1.5rem 0;
+    display: block;
+    opacity: 0;
+}
+
+#check { display: none; }
+
+.icons { display: inline-flex; cursor: pointer; }
+
+#check:checked~.icons #menu-icon { display: none; }
+
+.icons #close-icon { display: none; }
+
+#check:checked~.icons #close-icon { display: block; }
+
+#check:checked~#navbar { max-height: 100vh; }
+
+#check:checked~#navbar a {
+    transition-delay: calc(.15s * var(--i));
+    transform: translateY(0);
+    opacity: 1;
+}
+
+table { width: 100%; }
+
+td { width: 50%; }
+
+input {
+    appearance: none;
+    outline: none;
+    border: none;
+}
+
+input[type="submit"] { cursor: pointer; }
+
+::placeholder { opacity: 0.5; color: #fff; }
+
+textarea {
+    appearance: none;
+    outline: none;
+    border: none;
+
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
+
+    overflow: hidden;
+    resize: none;
+}
+
+.glass {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    background: transparent;
+    border-radius: 0.5rem;
+    transition: 0.3s ease;
+    margin: 0.3rem auto;
+    padding: 0.2rem;
+    width: 80%;
+}
+
+.glass:hover { transform: scale(1.1); }

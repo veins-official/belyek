@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+{{ super() }}
+<form method="POST">
+    <table>
+        <thead>
+            <tr><th colspan="2">Введите id животного</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><input type="text" name="search" class="glass" placeholder="id"></td><td><input type="submit" class="glass" value="найти"></td></tr>
+        </tbody>
+    </table>
+</form>
+{% endblock %}

@@ -1,0 +1,41 @@
+<!doctype html>
+
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/><title>Белёк</title><link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}"/>
+  <meta name="author" content="Илья Холодов">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="белек, домашние животные, история болезни, болезнь животного, ветеринарная книжка"/>
+  <meta name="description" content="Электронная ветеринарная книжка, созданная для регестрации прививок и записи истории болезни домашнего любимца.">
+  <link rel= "stylesheet" type= "text/css" href= "{{ url_for('static', filename='styles/main.css') }}">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <canvas id="particles"></canvas>
+
+  <header id="header">
+    <a href="/" style="font-size: 2rem;">Белёк</a>
+
+    <input type="checkbox" id="check">
+    <label for="check" class="icons">
+        <i class='bx bx-dots-horizontal-rounded' id="menu-icon"></i>
+        <i class='bx bx-x' id="close-icon"></i>
+    </label>
+
+    <nav id="navbar">
+      <a href="/pet_list" style="--i:0;">питомцы</a>
+      <a href="/profile" style="--i:1;">профиль</a>
+      <a href="/help" style="--i:2;">помощь</a>
+      <a href="/search" style="--i:3;">поиск</a>
+      <a href="/about" style="--i:4;">мы</a>
+    </nav>
+  </header>
+
+  <div id="wrapper">
+    {% block content -%}
+    {% endblock -%}
+  </div>
+  <script src="{{ url_for('static',filename='scripts/particles.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+{{ super() }}
+{%for opinion in opinions%}
+    <div class="glass"><a href="/opinion{{ opinion.id }}" style="display: block; padding: 0.7rem;">{{ opinion.name }}</a></div>
+{%endfor%}
+<br><div class="glass"><a href="/add_opinion?p={{ pet_id }}" style="display: block; padding: 0.7rem;">Новый диагноз</a></div><br>
+<a href="./">Назад</a>
+{% endblock %}

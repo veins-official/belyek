@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+{{ super() }}
+<table>
+    <thead>
+        <tr><th colspan="2">Данные хозяина</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Фамилия</td><td>{{ owner.surname }}</td></tr>
+        <tr><td>Имя</td><td>{{ owner.name }}</td></tr>
+        <tr><td>Телефон</td><td>{{ owner.phone }}</td></tr>
+        <tr><td colspan="2"><a href="./">Назад</a></td></tr>
+    </tbody>
+</table>
+{% endblock %}

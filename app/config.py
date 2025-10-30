@@ -1,0 +1,14 @@
+SQLALCHEMY_DATABASE_URI = "sqlite:///data.db"
+SQLALCHEMY_TRACK_MODIFICATIONS = False
+FLASK_APP = "belyek"
+FLASK_DEBUG = False
+SECRET_KEY = "qwdwqe34refww43refw4ghtdnivnjer4"
+MAIL_SERVER = "smtp.mail.ru"
+MAIL_PORT = 587
+TESTING = False
+MAIL_DEFAULT_SENDER = "veins-official@mail.ru"
+MAIL_USERNAME = "veins-official@mail.ru"
+MAIL_PASSWORD = "jAr1LZJnBF9hWxTk1tiW"
+MAIL_USE_TLS = True
+MAIL_USE_SSL = False
+MAIL_MAX_EMAILS = None
